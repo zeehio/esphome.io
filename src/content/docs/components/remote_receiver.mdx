@@ -37,6 +37,7 @@ Multiple remote receivers can be configured as a list of dict definitions within
     [transmitter description](/components/remote_transmitter#remote_transmitter-transmit_abbwelcome) for more details.
 
   - **aeha**: Decode and dump AEHA infrared codes.
+  - **aok**: Decode and dump A-OK RF codes.
   - **beo4**: Decode and dump B&O Beo4 infrared codes.
   - **brennenstuhl**: Decode and dump brennenstuhl RF codes.
   - **byronsx**: Decode and dump Byron SX doorbell RF codes.
@@ -160,6 +161,11 @@ To enable signal demodulation, configure the signal carrier frequency and duty c
 - **on_aeha** (*Optional*, [Automation](/automations)): An automation to perform when a
   AEHA remote code has been decoded. A variable `x` of type <APIStruct text="remote_base::AEHAData" path="remote_base::AEHAData" />
   is passed to the automation for use in lambdas.
+
+- **on_aok** (*Optional*, [Automation](/automations)): An automation to perform when an
+  A-OK RF remote code has been decoded. A variable `x` of type <APIStruct text="remote_base::AOKData" path="remote_base::AOKData" />
+  is passed to the automation for use in lambdas. The frame checksum is validated before the
+  automation fires, so corrupted receptions are discarded.
 
 - **on_beo4** (*Optional*, [Automation](/automations)): An automation to perform when a
   B&O Beo4 infrared remote code has been decoded. A variable `x` of type <APIStruct text="remote_base::Beo4Data" path="remote_base::Beo4Data" />
@@ -387,6 +393,12 @@ Remote code selection (exactly one of these has to be included):
   - **data** (**Required**, 3-35 bytes list): The code to listen for, see
     [transmitter description](/components/remote_transmitter#remote_transmitter-transmit_aeha) for more info. Usually you only need to copy this
     directly from the dumper output.
+
+- **aok**: Trigger on a decoded A-OK RF remote code with the given data.
+
+  - **id** (**Required**, int): The 24-bit ID code to trigger on, see dumper output for more info.
+  - **address** (**Required**, int): The 16-bit address bitfield to listen for.
+  - **command** (**Required**, int): The 8-bit command to listen for.
 
 - **beo4**: Trigger on a decoded B&O Beo4 infrared remote code with the given data.
 

@@ -198,6 +198,36 @@ on_...:
 AEHA refers to the Association for Electric Home Appliances in Japan, a format used by Panasonic and many other
 companies.
 
+<span id="remote_transmitter-transmit_aok"></span>
+
+### `remote_transmitter.transmit_aok` Action
+
+This [action](/automations/actions#all-actions) sends an A-OK RF remote code to a remote transmitter.
+A-OK motors are used in covers and awnings (AC114, AC123 and related remotes, 433.92 MHz).
+
+```yaml
+on_...:
+  - remote_transmitter.transmit_aok:
+      id: 0xC86E2C
+      address: 0x0200
+      command: 0x0B
+```
+
+#### Configuration variables
+
+- **id** (**Required**, int, [templatable](/automations/templates)): The 24-bit ID to send. Each remote has a unique one.
+- **address** (**Required**, int, [templatable](/automations/templates)): The 16-bit address to send. This is a bitfield
+  with one bit per channel, so a single frame can target several channels at once.
+- **command** (**Required**, int, [templatable](/automations/templates)): The 8-bit command to send.
+  Known commands are `0x0B` (up), `0x43` (down), `0x23` (stop), `0x24` (sent by remotes after up/down),
+  `0x53` (program) and `0x50` (change direction).
+
+- All other options from [Remote Transmitter Actions](#remote_transmitter-transmit_action).
+
+The frame checksum, start byte and stop bit are handled automatically. Remotes transmit an extra
+frame with command `0x24` after every up/down command; some motors may expect it. The protocol was
+reverse-engineered by Antti Kirjavainen in [akirjavainen/A-OK](https://github.com/akirjavainen/A-OK).
+
 <span id="remote_transmitter-transmit_beo4"></span>
 
 ### `remote_transmitter.transmit_beo4` Action
